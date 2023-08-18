@@ -41,14 +41,14 @@ image_names = [
     "dach",
     "mexican",
     "american",
-    "sweet",
+    "dessert",
     "drink",
     "italian",
     "burger",
     "vegan",
     "main",
     "side",
-    "alcohol",
+    "vodka",
     "indian",
     "spanish",
     "fish",
@@ -74,8 +74,12 @@ image_names = [
     "pasta-machine",
     "lowcarb",
     "salad",
-    "weed"
-
+    "weed",
+    "umluft-dark",
+    "umluft-light",
+    "ober-unter-dark",
+    "ober-unter-light",
+    "french",
 ]
 
 images = []
@@ -207,7 +211,7 @@ if len(image_names) > len(images):
 
 for i in range(len(image_names)):
     svg = create_svg(images[i])
-    with open(f"public/icons/{image_names[i]}.svg", "w+") as f:
+    with open(f"static/icons/{image_names[i]}.svg", "w+") as f:
         f.write(svg)
 
 
