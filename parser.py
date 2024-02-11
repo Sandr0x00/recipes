@@ -5,6 +5,9 @@ import json
 from pathlib import Path
 import os
 import shutil
+from PIL import Image
+
+FORCE = False
 
 icon_mapping = {
     r"pan": "pan",
@@ -12,7 +15,7 @@ icon_mapping = {
     r"canna-butter": "weed",
     r"wineglas": "wineglas",
     r"tomato(es)?": "tomato",
-    r"blender": "blender",
+    r"blend(er)?": "blender",
     r"pot": "pot",
     r"(mozarella|cheese)": "cheese",
     r"beef": "meat",
@@ -28,6 +31,16 @@ icon_mapping = {
     r"old-fashioned glas": "old-fashioned",
     r"rice": "rice",
 }
+
+def resize(name, src, dst):
+    img = Image.open(src / name)
+    if not (dst / name).exists() or FORCE:
+        img.thumbnail((1920, 1920), Image.LANCZOS)
+        img.save(dst / name)
+    if not (dst / f"thumbnail_{name}").exists() or FORCE:
+        img.thumbnail((756, 756), Image.LANCZOS)
+        img.save(dst / f"thumbnail_{name}")
+
 
 class HighlightRenderer(mistune.HTMLRenderer):
     def __init__(self):
@@ -57,12 +70,17 @@ class HighlightRenderer(mistune.HTMLRenderer):
     def image(self, alt, url, title=''):
         global recipe_id
         if not url.startswith("http"):
-            url = f"/recipes/{recipe_id}/{url}"
+            resize(url, Path("recipes") / recipe_id, Path("static") / "recipes" / recipe_id)
+            thumb = f"/recipes/{recipe_id}/thumbnail_{url}"
+            full = f"/recipes/{recipe_id}/{url}"
+        else:
+            thumb = url
+            full = url
         if alt:
             alt = f' alt="{alt}"'
         if title:
             title = f' title="{title}"'
-        return f"""<img class="lightbox" src="{url}"{alt}{title} onclick="lightbox('{url}')">"""
+        return f"""<img class="lightbox" src="{thumb}"{alt}{title} onclick="lightbox('{full}')">"""
 
 
     def strong(self, text):
@@ -75,13 +93,15 @@ class HighlightRenderer(mistune.HTMLRenderer):
 
         # add kitchen gadget + food icons
         for regex, replacement in icon_mapping.items():
-            if re.match(r"^" + regex + r"$", text):
+            if re.match(r"^" + regex + r"$", text, re.IGNORECASE):
                 return f'<strong>{text} <img class="pictogram" src="/icons/{replacement}.svg" alt="{replacement}"></strong>'
 
         return f'<strong>{text}</strong>'
 
 source_path = Path("recipes")
 target_path = Path("static/recipes")
+
+
 
 summary = {}
 
@@ -92,10 +112,10 @@ for recipe_id in os.listdir(source_path):
     if not (target_path / recipe_id).exists():
         os.mkdir(target_path / recipe_id)
 
-    for file in os.listdir(source_path / recipe_id):
-        if file == "index.md":
-            continue
-        shutil.copyfile(source_path / recipe_id / file, target_path / recipe_id / file)
+    # for file in os.listdir(source_path / recipe_id):
+    #     if file == "index.md":
+    #         continue
+        # shutil.copyfile(source_path / recipe_id / file, target_path / recipe_id / file)
 
     with open(source_path / recipe_id / "index.md") as f:
         raw = f.read()
@@ -123,8 +143,9 @@ for recipe_id in os.listdir(source_path):
         "prep": prep
     }
 
-    image_path = target_path / recipe_id / "index.jpg"
+    image_path = source_path / recipe_id / "index.jpg"
     if image_path.exists():
+        resize("index.jpg", source_path / recipe_id, target_path / recipe_id)
         data["image"] = True
 
     # print(data)

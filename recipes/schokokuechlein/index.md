@@ -1,5 +1,5 @@
 ---
-tags: sweet, vegi, french
+tags: dessert, vegi, french
 ---
 
 # Chocolate Lava-Cake
