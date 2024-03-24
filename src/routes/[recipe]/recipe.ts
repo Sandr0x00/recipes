@@ -6,4 +6,5 @@ export type Recipe = {
     title: string,
     tags: string[],
     prep: string,
+    servings: string,
 }

@@ -6,6 +6,8 @@ from pathlib import Path
 import os
 import shutil
 from PIL import Image
+import sys
+import yaml
 
 FORCE = False
 
@@ -27,9 +29,10 @@ icon_mapping = {
     r"(v|w)odka": "vodka",
     r"wok": "wok",
     r"oven": "oven",
-    r"onions?": "onion",
+    r"onions?( powder)?": "onion",
     r"old-fashioned glas": "old-fashioned",
     r"rice": "rice",
+    r"grill": "bbq",
 }
 
 def resize(name, src, dst):
@@ -98,16 +101,20 @@ class HighlightRenderer(mistune.HTMLRenderer):
 
         return f'<strong>{text}</strong>'
 
+
+    def paragraph(self, text):
+        # print(text)
+        return f"<p>{text}</p>"
+
 source_path = Path("recipes")
 target_path = Path("static/recipes")
-
-
 
 summary = {}
 
 for recipe_id in os.listdir(source_path):
-    # if recipe_id != "apfellimonade":
-    #     continue
+    if len(sys.argv) > 1:
+        if recipe_id != sys.argv[1]:
+            continue
 
     if not (target_path / recipe_id).exists():
         os.mkdir(target_path / recipe_id)
@@ -123,18 +130,28 @@ for recipe_id in os.listdir(source_path):
     title = None
     tags = []
 
-    m = re.search(r"^---\ntags: (?P<tags>.*)\n---\n", raw, re.MULTILINE)
-    if m:
-        tags = m.group("tags").split(", ")
-        raw = raw[m.span()[1]:]
-        if not any(item in tags for item in ["drink", "main", "side", "ingredient", "sweet"]):
-            print("main", recipe_id, tags)
-        if not any(item in tags for item in ['nordic', 'mexican', 'balkan', 'african', 'spanish', 'russian', 'american', 'italian', 'dach', 'asian', 'indian', 'french']):
-            print("loc", recipe_id, tags)
+    # front matter
+    assert raw[:4] == "---\n"
+
+    m = re.search(r"^---\n(?P<yaml>(?:.|\n)*)\n---\n", raw, re.MULTILINE)
+    assert m, source_path / recipe_id / "index.md"
+
+    front_matter = yaml.safe_load(m.group("yaml"))
+
+    tags = front_matter["tags"].split(", ")
+    raw = raw[m.span()[1]:]
+    if not any(item in tags for item in ["drink", "main", "side", "ingredient", "sweet"]):
+        print("main", recipe_id, tags)
+    if not any(item in tags for item in ['nordic', 'mexican', 'balkan', 'african', 'spanish', 'russian', 'american', 'italian', 'dach', 'asian', 'indian', 'french']):
+        print("loc", recipe_id, tags)
 
     # sets title
     markdown = mistune.Markdown(HighlightRenderer(), plugins=[footnotes])
     prep = markdown(raw)
+
+    if "{'" in prep:
+        print(f"{title}")
+        continue
 
     data = {
         "id": recipe_id,
@@ -142,6 +159,9 @@ for recipe_id in os.listdir(source_path):
         "tags": tags,
         "prep": prep
     }
+
+    if "servings" in front_matter:
+        data["servings"] = front_matter["servings"]
 
     image_path = source_path / recipe_id / "index.jpg"
     if image_path.exists():

@@ -80,6 +80,7 @@ image_names = [
     "ober-unter-dark",
     "ober-unter-light",
     "french",
+    "greece",
 ]
 
 images = []

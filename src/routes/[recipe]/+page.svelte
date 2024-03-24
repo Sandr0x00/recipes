@@ -41,6 +41,11 @@
 	{/if}
 
 	<div class="column">
+		{#if data.servings}
+			<div class="servings">
+				<strong>Servings:</strong> {data.servings}
+			</div>
+		{/if}
 		<div class="prep">
 			{@html data.prep}
 		</div>
@@ -86,6 +91,15 @@
 		align-self: flex-end;
 		display: flex;
 		gap: 10px;
+	}
+
+	.servings {
+		margin-bottom: 16px;
+	}
+
+	/* remove margin of first element */
+	:global(.prep p:first-child) {
+		margin-top: 0 !important;
 	}
 
 	.main-image img {

@@ -64,10 +64,10 @@
 				<div id="{id}" class="preview-image">
 					<img
 						loading="lazy"
-						src="/recipes/{id}/placeholder_index.webp"
-						srcset="/recipes/{id}/thumbnail_index.webp"
+						src="/recipes/{id}/placeholder_index.jpg"
+						srcset="/recipes/{id}/thumbnail_index.jpg"
 						on:error={function() {
-							this.srcset = '/logo.svg'
+							this.srcset = '/icons/main.svg'
 						}}
 						alt={recipe.name}
 					/>
@@ -169,13 +169,14 @@
 	.preview-image>img {
 		position: absolute;
 		left: 0;
-		width: 100%;
+		height: 100%;
 		transition: all .5s;
 		top: 50%;
-		transform: translateY(-50%);
+		left: 50%;
+		transform: translateY(-50%) translateX(-50%);
 	}
 	.preview-container:hover .preview-image>img {
-		transform: translateY(-50%) scale(1.1);
+		transform: translateY(-50%) translateX(-50%) scale(1.1);
 	}
 	.preview-name {
 		margin: 1rem 0px;
