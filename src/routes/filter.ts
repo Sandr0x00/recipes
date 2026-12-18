@@ -1,9 +1,8 @@
-import { isAdmin } from "./cookies";
 import type { Recipes } from './recipes';
 
 export function filterClick(filter:string[], tag: string): string[] {
     console.log("flick");
-    let idx = filter.indexOf(tag);
+    const idx = filter.indexOf(tag);
     if (idx >= 0) {
         filter.splice(idx, 1);
         filter = [...filter];

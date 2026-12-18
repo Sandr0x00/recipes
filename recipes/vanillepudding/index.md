@@ -1,13 +1,16 @@
 ---
 tags: dessert, vegi
+servings: 3
 ---
 
 # Vanilla Pudding
 
-Slowly bring 400g **milk** to a boil. Scrape out a vanilla pod and add the mark and pod to the milk.
+Slowly bring 600g **milk** to a boil. Scrape out a **vanilla pod** and add the mark and pod to the milk.
 
-Whip 100g **milk**, 1 package **vanilla sugar**, 30g **sugar**, 2 **egg yolks** and 30g **starch** until smooth.
+Whip 200g **milk**, 50g **sugar**, 3 **egg yolks** and 45g **starch** until smooth.
 
-When the milk is cooking, slowly add the starch-mixture while constantly stiring.
+When the milk is boiling, slowly add the starch-mixture while constantly stiring until thickened.
+
+Fill into serving bowls and let cool down.
 
 ![](finished.jpg)

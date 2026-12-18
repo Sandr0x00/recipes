@@ -1,5 +1,3 @@
-/* global module */
-
 export const translations: {[key: string]: string} = {
     // type
     'drink': 'Drink',

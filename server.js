@@ -1,7 +1,5 @@
 #!/usr/bin/env node
 
-/* global require, __dirname */
-
 import { handler } from './build/handler.js';
 import { env } from './build/env.js';
 import polka from 'polka';
