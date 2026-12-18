@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { FontAwesomeIcon } from "@fortawesome/svelte-fontawesome";
 	import { translations } from "../tags";
 	import Header from "../Header.svelte";
 	import { goto } from "$app/navigation";

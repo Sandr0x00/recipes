@@ -1,15 +1,10 @@
 <script lang="ts">
-	import { faTimesCircle } from '@fortawesome/free-solid-svg-icons';
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
-	import { config } from '@fortawesome/fontawesome-svg-core';
 	import { onMount } from 'svelte';
 	import { translations } from './tags';
 	import { clearFilter, filterClick, getFilteredData } from './filter';
 
-	import '@fortawesome/fontawesome-svg-core/styles.css' // Import the CSS
     import Header from './Header.svelte';
     import type { Recipes } from './recipes';
-	config.autoAddCss = false // Tell Font Awesome to skip adding the CSS automatically since it's being imported above
 
 	export let data: Recipes;
 
@@ -52,9 +47,16 @@
 		{/each}
 		<button
 			class="removeTags tag"
+			title="Clear filters"
 			on:click={() => filter = clearFilter()}
 		>
-			<FontAwesomeIcon icon={faTimesCircle} />
+			<!-- circle-xmark icon (Font Awesome Free, CC BY 4.0) -->
+			<svg class="clear-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+				<path
+					fill="currentColor"
+					d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c9.4-9.4 24.6-9.4 33.9 0l47 47 47-47c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-47 47 47 47c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-47-47-47 47c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l47-47-47-47c-9.4-9.4-9.4-24.6 0-33.9z"
+				/>
+			</svg>
 		</button>
 	</div>
 
@@ -80,6 +82,14 @@
 </section>
 
 <style>
+	/* same sizing as Font Awesome's .svg-inline--fa */
+	.clear-icon {
+		display: inline-block;
+		height: 1em;
+		overflow: visible;
+		vertical-align: -0.125em;
+	}
+
 
 	section {
 		display: flex;

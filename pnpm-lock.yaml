@@ -15,15 +15,6 @@ importers:
         specifier: ^0.5.2
         version: 0.5.2
     devDependencies:
-      '@fortawesome/fontawesome-svg-core':
-        specifier: ^6.5.1
-        version: 6.5.1
-      '@fortawesome/free-solid-svg-icons':
-        specifier: ^6.5.1
-        version: 6.5.1
-      '@fortawesome/svelte-fontawesome':
-        specifier: ^0.2.4
-        version: 0.2.4(@fortawesome/fontawesome-svg-core@6.5.1)(svelte@5.61.1)
       '@sveltejs/adapter-node':
         specifier: ^5
         version: 5.0.1(@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.61.1)(vite@8.4.4(@types/node@26.6.12)(yaml@2.9.1)))(svelte@5.61.1)(typescript@5.4.3)(vite@8.4.4(@types/node@26.6.12)(yaml@2.9.1)))
@@ -100,24 +91,6 @@ packages:
   '@eslint/js@8.57.0':
     resolution: {integrity: sha512-Ys+3g2TaW7gADOJzPt83SJtCDhMjndcDMFVQ/Tj9iA1BfJzFKD9mAUXT3OenpuPHbI6P/myECxRJrofUsDx/5g==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
-
-  '@fortawesome/fontawesome-common-types@6.5.1':
-    resolution: {integrity: sha512-GkWzv+L6d2bI5f/Vk6ikJ9xtl7dfXtoRu3YGE6nq0p/FFqA1ebMOAWg3XgRyb0I6LYyYkiAo+3/KrwuBp8xG7A==}
-    engines: {node: '>=6'}
-
-  '@fortawesome/fontawesome-svg-core@6.5.1':
-    resolution: {integrity: sha512-MfRCYlQPXoLlpem+egxjfkEuP9UQswTrlCOsknus/NcMoblTH2g0jPrapbcIb04KGA7E2GZxbAccGZfWoYgsrQ==}
-    engines: {node: '>=6'}
-
-  '@fortawesome/free-solid-svg-icons@6.5.1':
-    resolution: {integrity: sha512-S1PPfU3mIJa59biTtXJz1oI0+KAXW6bkAb31XKhxdxtuXDiUIFsih4JR1v5BbxY7hVHsD1RKq+jRkVRaf773NQ==}
-    engines: {node: '>=6'}
-
-  '@fortawesome/svelte-fontawesome@0.2.4':
-    resolution: {integrity: sha512-AEC6wSm8YIDRygt1CiB7TnMcX3YKjhngdUp99IrOKGdsqK7PORoRnwyk3Sp6zW7t8XEFIEMf3UKeveLIxUSHQw==}
-    peerDependencies:
-      '@fortawesome/fontawesome-svg-core': ~1 || ~6 || ~7
-      svelte: ~3 || ~4 || ~5
 
   '@humanwhocodes/config-array@0.11.14':
     resolution: {integrity: sha512-3T8LkOmg45BV5FICb15QQMsyUSWrQ8AygVfC7ZG32zOalnqrilm018ZVCw0eapXux8FtA33q8PSRSstjee3jSg==}
@@ -1514,21 +1487,6 @@ snapshots:
       - supports-color
 
   '@eslint/js@8.57.0': {}
-
-  '@fortawesome/fontawesome-common-types@6.5.1': {}
-
-  '@fortawesome/fontawesome-svg-core@6.5.1':
-    dependencies:
-      '@fortawesome/fontawesome-common-types': 6.5.1
-
-  '@fortawesome/free-solid-svg-icons@6.5.1':
-    dependencies:
-      '@fortawesome/fontawesome-common-types': 6.5.1
-
-  '@fortawesome/svelte-fontawesome@0.2.4(@fortawesome/fontawesome-svg-core@6.5.1)(svelte@5.61.1)':
-    dependencies:
-      '@fortawesome/fontawesome-svg-core': 6.5.1
-      svelte: 5.61.1
 
   '@humanwhocodes/config-array@0.11.14':
     dependencies:

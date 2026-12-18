@@ -24,9 +24,6 @@
     "polka": "^0.5.2"
   },
   "devDependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.5.1",
-    "@fortawesome/free-solid-svg-icons": "^6.5.1",
-    "@fortawesome/svelte-fontawesome": "^0.2.4",
     "@sveltejs/adapter-node": "^5",
     "@sveltejs/kit": "^2.70.4",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
