@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 
-from PIL import Image
+import sys
+
 import numpy as np
+from PIL import Image
 
 im = Image.open("pixelart.png")
 pix = im.load()
@@ -85,6 +87,7 @@ image_names = [
 
 images = []
 
+
 def check_x_dir(pix, x, y):
     p = pix[x, y]
     xi = 1
@@ -93,6 +96,7 @@ def check_x_dir(pix, x, y):
         if pi != p:
             break
     return xi
+
 
 def check_y_dir(pix, x, y):
     p = pix[x, y]
@@ -154,7 +158,7 @@ def create_svg(im):
                     matrix[x, y + yi] = 1
 
             # print(xi, yi)
-            r,g,b,_ = p
+            r, g, b, _ = p
             # print(r,g,b,a)
             # if a == 255:
             r = f"{r:02x}"
@@ -167,7 +171,7 @@ def create_svg(im):
             if color not in colors:
                 colors[color] = []
             colors[color].append(f'<rect x="{x}" y="{y}" width="{xi}" height="{yi}"/>')
-    for c,rects in colors.items():
+    for c, rects in colors.items():
         svg += f'<g fill="#{c}">'
         for r in rects:
             svg += r
@@ -175,31 +179,33 @@ def create_svg(im):
     svg += "</svg>"
     return svg
 
+
 def find_image(startx, starty):
     if startx + 17 >= width:
         return False
     if starty + 17 >= height:
         return False
     for x in range(16):
-        if pix[startx + x, starty] != (0,0,0,255):
+        if pix[startx + x, starty] != (0, 0, 0, 255):
             return False
-        if pix[startx + x, starty + 17] != (0,0,0,255):
+        if pix[startx + x, starty + 17] != (0, 0, 0, 255):
             return False
     startx -= 1
     starty += 1
     for y in range(16):
-        if pix[startx, starty + y] != (0,0,0,255):
+        if pix[startx, starty + y] != (0, 0, 0, 255):
             return False
-        if pix[startx + 17, starty + y] != (0,0,0,255):
+        if pix[startx + 17, starty + y] != (0, 0, 0, 255):
             return False
     return True
+
 
 # find images
 for y in range(height):
     for x in range(width):
-        if pix[x,y] == (0,0,0,255):
+        if pix[x, y] == (0, 0, 0, 255):
             # we found some black thingy, see if we have an image
-            if find_image(x,y):
+            if find_image(x, y):
                 area = (x - 1, y, x + 17, y + 18)
                 cropped = im.crop(area)
                 images.append(cropped)
@@ -207,8 +213,10 @@ for y in range(height):
 # print(images)
 
 if len(image_names) > len(images):
-    print(f"There should be more images ({len(images)}) than names ({len(image_names)})")
-    exit()
+    print(
+        f"There should be more images ({len(images)}) than names ({len(image_names)})"
+    )
+    sys.exit(1)
 
 for i in range(len(image_names)):
     svg = create_svg(images[i])
@@ -217,5 +225,3 @@ for i in range(len(image_names)):
 
 
 # exit()
-
-

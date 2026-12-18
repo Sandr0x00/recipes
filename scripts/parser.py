@@ -4,6 +4,7 @@ Image convention (https://cooklang.org/docs/conventions/):
   recipes/<id>/<id>.jpg      main image
   recipes/<id>/<id>.<N>.jpg  image for step N (1-based, counted across sections)
 """
+
 import html
 import json
 import os
@@ -80,6 +81,7 @@ def oven_icons(text):
                 <source srcset="/icons/{mode}-dark.svg" media="(prefers-color-scheme:dark)">
                 <img class="pictogram" src="/icons/{mode}-light.svg" alt="{mode}">
             </picture>"""
+
     return re.sub(r"\b(?:umluft|ober-unter)\b", rep, text, flags=re.IGNORECASE)
 
 
@@ -97,7 +99,9 @@ def render_step(step, titles):
     out = []
     for it in step.items:
         if it.kind == "text":
-            out.append(oven_icons(html.escape(it.name, quote=False)).replace("\n", "<br>"))
+            out.append(
+                oven_icons(html.escape(it.name, quote=False)).replace("\n", "<br>")
+            )
             continue
         qty = html.escape(fmt_quantity(it.quantity))
         note = f" ({html.escape(it.note)})" if it.note else ""
@@ -106,10 +110,14 @@ def render_step(step, titles):
         elif it.kind == "ingredient" and it.recipe_ref:
             ref = it.recipe_ref
             title = html.escape(titles.get(ref, ref))
-            out.append(f'{qty + " " if qty else ""}<a href="/{ref}"><strong>{title}</strong></a>{note}')
+            out.append(
+                f'{qty + " " if qty else ""}<a href="/{ref}"><strong>{title}</strong></a>{note}'
+            )
         else:
             name = html.escape(it.name)
-            out.append(f"{qty + ' ' if qty else ''}<strong>{name}{icon(it.name)}</strong>{note}")
+            out.append(
+                f"{qty + ' ' if qty else ''}<strong>{name}{icon(it.name)}</strong>{note}"
+            )
     return "".join(out)
 
 
@@ -130,9 +138,27 @@ def build(recipe_id, titles):
     title = meta["title"]
     tags = meta.get("tags") or []
 
-    if not any(item in tags for item in ["drink", "main", "side", "ingredient", "sweet"]):
+    if not any(
+        item in tags for item in ["drink", "main", "side", "ingredient", "sweet"]
+    ):
         print("main", recipe_id, tags)
-    if not any(item in tags for item in ['nordic', 'mexican', 'balkan', 'african', 'spanish', 'russian', 'american', 'italian', 'dach', 'asian', 'indian', 'french']):
+    if not any(
+        item in tags
+        for item in [
+            "nordic",
+            "mexican",
+            "balkan",
+            "african",
+            "spanish",
+            "russian",
+            "american",
+            "italian",
+            "dach",
+            "asian",
+            "indian",
+            "french",
+        ]
+    ):
         print("loc", recipe_id, tags)
 
     parts = []
@@ -146,7 +172,9 @@ def build(recipe_id, titles):
             img = find_image(src_dir, f"{recipe_id}.{block.number}")
             if img:
                 resize(src_dir, img, dst_dir)
-                parts.append(f"""<img class="lightbox" src="/recipes/{recipe_id}/thumbnail_{img}" onclick="lightbox('/recipes/{recipe_id}/{img}')">""")
+                parts.append(
+                    f"""<img class="lightbox" src="/recipes/{recipe_id}/thumbnail_{img}" onclick="lightbox('/recipes/{recipe_id}/{img}')">"""
+                )
 
     data = {
         "id": recipe_id,
@@ -167,16 +195,26 @@ def build(recipe_id, titles):
 
 
 def main():
-    ids = sorted(d for d in os.listdir(source_path) if (source_path / d / f"{d}.cook").exists())
+    ids = sorted(
+        d for d in os.listdir(source_path) if (source_path / d / f"{d}.cook").exists()
+    )
     titles = {}
     for rid in ids:
-        titles[rid] = cooklang.parse((source_path / rid / f"{rid}.cook").read_text()).metadata["title"]
+        titles[rid] = cooklang.parse(
+            (source_path / rid / f"{rid}.cook").read_text()
+        ).metadata["title"]
 
     only = sys.argv[1] if len(sys.argv) > 1 else None
     summary = {}
     for rid in ids:
         if only and rid != only:
-            summary[rid] = {"name": titles[rid], "tags": cooklang.parse((source_path / rid / f"{rid}.cook").read_text()).metadata.get("tags") or []}
+            summary[rid] = {
+                "name": titles[rid],
+                "tags": cooklang.parse(
+                    (source_path / rid / f"{rid}.cook").read_text()
+                ).metadata.get("tags")
+                or [],
+            }
             continue
         summary[rid] = build(rid, titles)
 

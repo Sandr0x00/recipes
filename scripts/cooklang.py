@@ -5,6 +5,7 @@ notes (`> text`), comments (`-- ...`, `[- ... -]`), steps separated by blank lin
 line breaks via trailing backslash, ingredients (`@name{qty%unit}(note)`, incl.
 recipe references `@./path/name{}`), cookware (`#name{}`) and timers (`~name{qty%unit}`).
 """
+
 import re
 from dataclasses import dataclass, field
 
@@ -87,11 +88,13 @@ def _parse_step_text(text, number):
         sigil = m.group("sigil")
         if m.group("single") is None and m.group("multi") is None:
             continue
-        name = (m.group("multi") if m.group("multi") is not None else m.group("single")).strip()
+        name = (
+            m.group("multi") if m.group("multi") is not None else m.group("single")
+        ).strip()
         if sigil != "~" and not name:
             continue
         if m.start() > pos:
-            items.append(Item("text", text[pos:m.start()]))
+            items.append(Item("text", text[pos : m.start()]))
         note = m.group("note") or ""
         if sigil == "~" or m.group("qty") is not None:
             qty = Quantity.parse(m.group("qty") or "")
@@ -119,7 +122,7 @@ def parse(source):
     m = re.match(r"---\n(.*?)\n---\n", source, re.S)
     if m:
         metadata = yaml.safe_load(m.group(1)) or {}
-        source = source[m.end():]
+        source = source[m.end() :]
 
     source = re.sub(r"\[-.*?-\]", "", source, flags=re.S)
     source = re.sub(r"(?m)(^|\s)--(?!-).*$", "", source)
@@ -127,7 +130,9 @@ def parse(source):
     blocks = []
     number = 0
     for chunk in re.split(r"\n\s*\n", source):
-        lines = [line.rstrip() for line in chunk.strip("\n").split("\n") if line.strip()]
+        lines = [
+            line.rstrip() for line in chunk.strip("\n").split("\n") if line.strip()
+        ]
         if not lines:
             continue
         step_lines = []

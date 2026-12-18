@@ -3,6 +3,7 @@
 Usage: uv run scripts/check_recipes.py [recipe-id ...]
 Exits non-zero if any problem is found.
 """
+
 import os
 import re
 import sys
@@ -33,21 +34,37 @@ def check(rid):
         problems.append("tags missing or not a list")
 
     body = text.split("\n---\n", 1)[-1]
-    for pattern, what in [(r"\*\*", "markdown bold"), (r"\]\(", "markdown link/image"),
-                          (r"\{'", "old dict format"), (r"(?m)^\s*#{1,6} ", "markdown heading"),
-                          (r"\{[\w-]+(:[^}]*)?\}(?!\()", "old {slug} reference")]:
+    for pattern, what in [
+        (r"\*\*", "markdown bold"),
+        (r"\]\(", "markdown link/image"),
+        (r"\{'", "old dict format"),
+        (r"(?m)^\s*#{1,6} ", "markdown heading"),
+        (r"\{[\w-]+(:[^}]*)?\}(?!\()", "old {slug} reference"),
+    ]:
         for m in re.finditer(pattern, body):
-            line = body[:m.start()].count("\n") + 1
-            if what == "old {slug} reference" and body[m.start() - 1:m.start()] not in (" ", "(", ""):
+            line = body[: m.start()].count("\n") + 1
+            if what == "old {slug} reference" and body[
+                m.start() - 1 : m.start()
+            ] not in (" ", "(", ""):
                 continue
-            problems.append(f"{what} near body line {line}: {body[m.start():m.start() + 40]!r}")
+            problems.append(
+                f"{what} near body line {line}: {body[m.start() : m.start() + 40]!r}"
+            )
 
     for step in recipe.steps:
         for it in step.items:
             if it.kind == "text" and re.search(r"[{}]", it.name):
-                problems.append(f"step {step.number}: stray brace in text {it.name.strip()[:50]!r}")
-            if it.kind == "ingredient" and it.recipe_ref and not (ROOT / it.recipe_ref / f"{it.recipe_ref}.cook").exists():
-                problems.append(f"step {step.number}: recipe reference {it.name} not found")
+                problems.append(
+                    f"step {step.number}: stray brace in text {it.name.strip()[:50]!r}"
+                )
+            if (
+                it.kind == "ingredient"
+                and it.recipe_ref
+                and not (ROOT / it.recipe_ref / f"{it.recipe_ref}.cook").exists()
+            ):
+                problems.append(
+                    f"step {step.number}: recipe reference {it.name} not found"
+                )
             if it.kind in ("ingredient", "cookware") and not it.name:
                 problems.append(f"step {step.number}: empty {it.kind} name")
             if it.kind == "timer" and not it.quantity:
@@ -64,7 +81,9 @@ def check(rid):
         if not m:
             problems.append(f"image not named after recipe/step: {f}")
         elif m.group(1) and not 1 <= int(m.group(1)) <= n_steps:
-            problems.append(f"image {f} points to step {m.group(1)}, recipe has {n_steps} steps")
+            problems.append(
+                f"image {f} points to step {m.group(1)}, recipe has {n_steps} steps"
+            )
     return problems
 
 
