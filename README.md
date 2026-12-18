@@ -24,36 +24,37 @@ Or download the artifact from [GitHub](https://github.com/Sandr0x00/recipes/acti
 
 ## How can I add recipes
 
-Recipe
+Recipes are written in [Cooklang](https://cooklang.org/docs/spec/), one folder per recipe:
 
-- Add &lt;name&gt;.json to recipes.
-- It has to contain the following fields:
-
-```json
-{
-  "name": "<The name of your recipe>",
-  "portions": "<optional>",
-  "tags": ["<tag1>", "<tag2>", ],
-  "ingredients": [
-    {
-      "id": "<id, Used for preparation. If a recipe with that id exists, it will automatically get linked>",
-      "amount": "<optional>",
-      "name": "<name which is displayed>"
-    },
-    {
-    }
-  ],
-  "preparation": ["<first step>", "<second step>", ]
-}
+```
+recipes/<id>/<id>.cook     the recipe
+recipes/<id>/<id>.jpg      main image (optional)
+recipes/<id>/<id>.<N>.jpg  image shown after step N (optional, steps counted from 1 across sections)
 ```
 
-- It is possible to link ingredients in your preparation by using `{id}` or `{id:amount}` in preparation. Example: You have an ingredient with `"id": "salt"`. Now you can use `{salt}` in preparation.
+Example `recipes/vanillepudding/vanillepudding.cook`:
+
+```
+---
+title: Vanilla Pudding
+tags: [dessert, vegi]
+servings: 3
+---
+
+Slowly bring @milk{600%g} to a boil. Scrape out a @vanilla pod{1} and add the mark and pod to the milk.
+
+Whip @milk{200%g}, @sugar{50%g}, @egg yolks{3} and @starch{45%g} until smooth.
+```
+
+- Ingredients: `@salt{}`, `@milk{200%g}`, `@onion{1}(diced)`. Other recipes: `@./brioche-bun/brioche-bun{}` (rendered as a link).
+- Cookware: `#pan{}`, timers: `~{15%minutes}`, sections: `== Sauce ==`, notes: `> text`.
+- Check your recipes with `python scripts/check_recipes.py [<id> ...]`, build the site data with `python parser.py [<id>]`.
 
 ## Contribution
 
 Feel free to give me a PR (or write me at Twitter: [@Sandr0x00](https://twitter.com/Sandr0x00)), if you got a nice recipe, or want to improve the code. I always try new stuff. I kind of think,someday I will be a better cook than programmer.
 
-Currently, all recipes are written in german, but maybe someday, someone will translate them :)
+All recipes are written in English.
 
 ## Author
 

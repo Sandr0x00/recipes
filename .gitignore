@@ -5,7 +5,6 @@
 /build/
 /.svelte-kit/
 /.vscode/
-/.github/
 /__pycache__/
 /env/
 

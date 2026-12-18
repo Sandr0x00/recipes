@@ -1,0 +1,23 @@
+[project]
+name = "recipes"
+version = "0.1.0"
+description = "Personal Recipe Website"
+readme = "README.md"
+authors = [
+    { name = "sandr0", email = "mail@sandr0.xyz" },
+]
+requires-python = ">=3.14"
+dependencies = [
+    "mistune==3.4.0",
+    "pillow==13.0.0",
+    "pyyaml==6.0.5",
+]
+
+[project.scripts]
+recipes = "recipes:main"
+
+[build-system]
+requires = [
+    "uv_build>=0.13.8,<0.14.0",
+]
+build-backend = "uv_build"
