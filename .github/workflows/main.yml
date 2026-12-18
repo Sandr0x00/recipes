@@ -41,12 +41,12 @@ jobs:
       - name: Ruff format check
         run: uv run ruff format --check --diff scripts
 
-      # JS/Svelte code quality. Not blocking yet: the code base has known lint/type errors.
-      - name: Lint JS/Svelte (eslint)
-        run: pnpm lint
-        continue-on-error: true
+      # JS/Svelte code quality
       - name: Type check (svelte-check)
         run: pnpm check
+      # Not blocking yet: the code base has known lint errors.
+      - name: Lint JS/Svelte (eslint)
+        run: pnpm lint
         continue-on-error: true
 
       # Required

@@ -7,6 +7,11 @@ declare global {
 		// interface PageData {}
 		// interface Platform {}
 	}
+
+	interface Window {
+		/** Opens an image in the lightbox; set by the recipe page, used by step images. */
+		lightbox: (src: string) => void;
+	}
 }
 
 export {};

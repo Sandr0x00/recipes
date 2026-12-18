@@ -3,10 +3,10 @@ import { clearFilter, filterClick, getFilteredData } from './filter';
 import type { Recipes } from './recipes';
 
 const recipes: Recipes = {
-	bolognese: { name: 'Bolognese', image: 'x', tags: ['main', 'meat', 'italian'] },
-	pizza: { name: 'Pizza', image: 'x', tags: ['main', 'vegi', 'italian'] },
-	mojito: { name: 'Mojito', image: 'x', tags: ['drink', 'alcohol'] },
-	hummus: { name: 'Hummus', image: 'x', tags: ['side', 'vegan'] }
+	bolognese: { name: 'Bolognese', image: true, tags: ['main', 'meat', 'italian'] },
+	pizza: { name: 'Pizza', image: true, tags: ['main', 'vegi', 'italian'] },
+	mojito: { name: 'Mojito', image: true, tags: ['drink', 'alcohol'] },
+	hummus: { name: 'Hummus', image: true, tags: ['side', 'vegan'] }
 };
 
 let pushState: ReturnType<typeof vi.fn>;

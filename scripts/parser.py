@@ -190,7 +190,7 @@ def build(recipe_id, titles):
         data["image"] = True
 
     (dst_dir / "index.json").write_text(json.dumps(data))
-    return {"name": title, "tags": tags}
+    return {"name": title, "tags": tags, "image": bool(main_img)}
 
 
 def main():
@@ -213,6 +213,7 @@ def main():
                     (source_path / rid / f"{rid}.cook").read_text()
                 ).metadata.get("tags")
                 or [],
+                "image": find_image(source_path / rid, rid) is not None,
             }
             continue
         summary[rid] = build(rid, titles)

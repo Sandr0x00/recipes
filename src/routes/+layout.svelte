@@ -1,7 +1,3 @@
-<script>
-  import Loading from "$lib/Loading.svelte";
-</script>
-
 <div class="app">
   <main>
     <slot />

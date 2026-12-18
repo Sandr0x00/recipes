@@ -10,11 +10,11 @@
 
 	export let filter: string[] = [];
 
-	// set filters when page is opened
-	for (const f of new URLSearchParams(window.location.search)) {
-		filter.push(f[0]);
-	}
-	filter = [...filter];
+	// set filters from the URL (/?drink&meat) when the page is opened. Only in the
+	// browser: the prerendered HTML is built without a query string.
+	onMount(() => {
+		filter = [...new URLSearchParams(window.location.search).keys()];
+	});
 
 	export let filteredData: Recipes;
 	$: {
@@ -66,11 +66,7 @@
 				<div id="{id}" class="preview-image">
 					<img
 						loading="lazy"
-						src="/recipes/{id}/placeholder_index.jpg"
-						srcset="/recipes/{id}/thumbnail_index.jpg"
-						on:error={function() {
-							this.srcset = '/icons/main.svg'
-						}}
+						src={recipe.image ? `/recipes/${id}/thumbnail_index.jpg` : '/icons/main.svg'}
 						alt={recipe.name}
 					/>
 				</div>

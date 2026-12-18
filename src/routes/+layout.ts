@@ -1,6 +1,4 @@
-export const prerender = false;
-
-// The whole site renders in the browser (single-page app). Setting this on the
-// root layout also applies to error pages (e.g. 404s), which otherwise fail
-// with a 500 because no page component exists in the server build.
-export const ssr = false;
+// All pages are rendered to HTML at build time (adapter-static). Recipes that
+// are not known at build time still work through the fallback page (404.html),
+// which renders them in the browser.
+export const prerender = true;

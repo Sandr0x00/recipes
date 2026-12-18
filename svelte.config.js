@@ -12,7 +12,18 @@ const config = {
 		// GitHub Pages serves 404.html for every path without a file, e.g. /bolognese.
 		adapter: adapter({
 			fallback: '404.html'
-		})
+		}),
+		prerender: {
+			// Broken links fail the build, except missing tag icons: some tags have no
+			// icon in pixelart.png yet (see the skipped icon test in src/routes/tags.test.ts).
+			handleHttpError: ({ path, referrer, message }) => {
+				if (path.startsWith('/icons/')) {
+					console.warn(`warning: missing tag icon ${path} (linked from ${referrer})`);
+					return;
+				}
+				throw new Error(message);
+			}
+		}
 	}
 };
 
