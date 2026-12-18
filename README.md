@@ -48,7 +48,7 @@ Whip @milk{200%g}, @sugar{50%g}, @egg yolks{3} and @starch{45%g} until smooth.
 
 - Ingredients: `@salt{}`, `@milk{200%g}`, `@onion{1}(diced)`. Other recipes: `@./brioche-bun/brioche-bun{}` (rendered as a link).
 - Cookware: `#pan{}`, timers: `~{15%minutes}`, sections: `== Sauce ==`, notes: `> text`.
-- Check your recipes with `python scripts/check_recipes.py [<id> ...]`, build the site data with `python parser.py [<id>]`.
+- Check your recipes with `pnpm check:recipes [<id> ...]`, build the site data with `pnpm recipes [<id>]`, or everything (recipe data, icons, site) with `pnpm build:all`.
 
 ## Contribution
 

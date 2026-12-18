@@ -17,6 +17,29 @@ updates:
     commit-message:
       prefix: "deps(python)"
 
+  # JavaScript dependencies: package.json + pnpm-lock.yaml
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      # Svelte packages must be upgraded together (incl. major versions)
+      svelte:
+        patterns:
+          - "svelte"
+          - "svelte-*"
+          - "@sveltejs/*"
+          - "eslint-plugin-svelte"
+      # everything else: minor + patch in one PR, majors as separate PRs
+      npm:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "deps(npm)"
+
   # GitHub Actions used in .github/workflows/*.yml
   - package-ecosystem: "github-actions"
     directory: "/"

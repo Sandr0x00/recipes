@@ -9,15 +9,16 @@ authors = [
 requires-python = ">=3.14"
 dependencies = [
     "mistune==3.4.0",
+    "numpy==2.5.5",
     "pillow==13.0.0",
     "pyyaml==6.0.5",
 ]
 
-[project.scripts]
-recipes = "recipes:main"
+[tool.uv]
+# not an installable package: uv only manages dependencies for scripts/*.py
+package = false
 
-[build-system]
-requires = [
-    "uv_build>=0.13.8,<0.14.0",
+[dependency-groups]
+dev = [
+    "ruff==0.17.8",
 ]
-build-backend = "uv_build"
