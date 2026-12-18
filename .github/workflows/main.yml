@@ -23,11 +23,11 @@ jobs:
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 18
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
           cache: 'pip'
@@ -36,7 +36,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: npm cache clean --force
       - run: npm install -g sass
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
       - run: pnpm install --frozen-lockfile
       - run: make lint
       - run: make outdated
@@ -49,7 +49,7 @@ jobs:
       - run: make recipes
       # - run: make test
       - run: scripts/make_dist.py
-      - uses: actions/upload-artifact@v3
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
