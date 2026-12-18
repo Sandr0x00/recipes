@@ -21,11 +21,10 @@ export function clearFilter() {
 
 
 export function getFilteredData(filter: string[], data: Recipes): Recipes {
-    const filteredData: Recipes = {}
     if (filter.length == 0) {
         return data;
     }
-    return Object.fromEntries(Object.entries(data).filter(([id, recipe]) => {
+    return Object.fromEntries(Object.entries(data).filter(([, recipe]) => {
         // if (!isAdmin()) {
         //     if (recipe.tags.includes('weed')) {
         //         continue;

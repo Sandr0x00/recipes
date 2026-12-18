@@ -44,10 +44,8 @@ jobs:
       # JS/Svelte code quality
       - name: Type check (svelte-check)
         run: pnpm check
-      # Not blocking yet: the code base has known lint errors.
       - name: Lint JS/Svelte (eslint)
         run: pnpm lint
-        continue-on-error: true
 
       # Required
       - name: Check recipes

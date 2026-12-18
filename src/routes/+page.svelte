@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
 	import { translations } from './tags';
 	import { clearFilter, filterClick, getFilteredData } from './filter';
 
@@ -8,7 +9,7 @@
 
 	export let data: Recipes;
 
-	export let filter: string[] = [];
+	let filter: string[] = [];
 
 	// set filters from the URL (/?drink&meat) when the page is opened. Only in the
 	// browser: the prerendered HTML is built without a query string.
@@ -16,7 +17,7 @@
 		filter = [...new URLSearchParams(window.location.search).keys()];
 	});
 
-	export let filteredData: Recipes;
+	let filteredData: Recipes;
 	$: {
 		filteredData = getFilteredData(filter, data);
 	}
@@ -35,7 +36,7 @@
 	<Header />
 
 	<div class="grid-tags nowrap">
-		{#each Object.entries(translations) as [tag, translation]}
+		{#each Object.entries(translations) as [tag, translation] (tag)}
 			<button
 				id="tag_{tag}"
 				class="tag {filter.includes(tag) ? 'selected' : ''}"
@@ -61,8 +62,8 @@
 	</div>
 
 	<div class="recipes-grid">
-		{#each Object.entries(filteredData) as [id, recipe]}
-			<a class="preview-container" href="/{id}">
+		{#each Object.entries(filteredData) as [id, recipe] (id)}
+			<a class="preview-container" href={resolve('/[recipe]', { recipe: id })}>
 				<div id="{id}" class="preview-image">
 					<img
 						loading="lazy"
