@@ -15,7 +15,7 @@ Clone/fork this rep.
 Run:
 
 ```bash
-yarn install
+pnpm install
 make build
 make start
 ```

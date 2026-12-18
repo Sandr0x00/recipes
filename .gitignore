@@ -4,7 +4,6 @@
 /node_modules/
 /build/
 /.svelte-kit/
-/.yarn/
 /.vscode/
 /.github/
 /__pycache__/
