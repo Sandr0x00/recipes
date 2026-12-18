@@ -34,10 +34,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
 
-      # Code quality. Not blocking yet: the code base has known lint/type errors.
-      - name: Lint Python (ruff)
-        run: uv run ruff check scripts && uv run ruff format --check scripts
-        continue-on-error: true
+      # Python code quality (required)
+      - name: Ruff check
+        run: uv run ruff check --output-format=github scripts
+      - name: Ruff format check
+        run: uv run ruff format --check --diff scripts
+
+      # JS/Svelte code quality. Not blocking yet: the code base has known lint/type errors.
       - name: Lint JS/Svelte (eslint)
         run: pnpm lint
         continue-on-error: true
