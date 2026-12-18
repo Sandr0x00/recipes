@@ -5,6 +5,7 @@
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import type { Recipe } from './recipe';
+	import { keepScreenOn } from './wakeLock';
 	import * as basicLightbox from 'basiclightbox';
 	import './lightbox.css';
 
@@ -29,6 +30,9 @@
 				)
 				.show();
 		};
+
+		// no standby while cooking; released when leaving the recipe page
+		return keepScreenOn();
 	});
 </script>
 
