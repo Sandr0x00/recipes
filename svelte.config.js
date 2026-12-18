@@ -1,4 +1,4 @@
-import adapter from '@sveltejs/adapter-node';
+import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 /** @type {import('@sveltejs/kit').Config} */
@@ -8,8 +8,10 @@ const config = {
 	preprocess: vitePreprocess(),
 
 	kit: {
+		// Static site for GitHub Pages. The app renders in the browser (ssr = false),
+		// GitHub Pages serves 404.html for every path without a file, e.g. /bolognese.
 		adapter: adapter({
-			precompress: true,
+			fallback: '404.html'
 		})
 	}
 };

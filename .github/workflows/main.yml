@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # cancel outdated PR runs, but never interrupt a running deployment
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -60,13 +61,22 @@ jobs:
       - name: Build site
         run: pnpm build
 
-      # Same files scripts/deploy.sh copies to the server
-      - uses: actions/upload-artifact@v7
+      # Static site for GitHub Pages (only from master)
+      - if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
         with:
-          name: site
-          path: |
-            build/
-            server.js
-            package.json
-            pnpm-lock.yaml
-          if-no-files-found: error
+          path: build/
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
