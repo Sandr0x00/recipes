@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 
 import sys
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-im = Image.open("pixelart.png")
+ROOT = Path(__file__).resolve().parent.parent
+ICONS_DIR = ROOT / "static" / "icons"
+
+im = Image.open(ROOT / "pixelart.png")
 pix = im.load()
 width, height = im.size
 
@@ -218,10 +222,12 @@ if len(image_names) > len(images):
     )
     sys.exit(1)
 
+# static/icons/ is generated and not in git, so it doesn't exist in a fresh checkout
+ICONS_DIR.mkdir(parents=True, exist_ok=True)
+
 for i in range(len(image_names)):
     svg = create_svg(images[i])
-    with open(f"static/icons/{image_names[i]}.svg", "w+") as f:
-        f.write(svg)
+    (ICONS_DIR / f"{image_names[i]}.svg").write_text(svg)
 
 
 # exit()
