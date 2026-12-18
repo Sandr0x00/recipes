@@ -2,29 +2,28 @@
  * Checks that every tag used by a recipe can be shown on the site:
  * it needs a translation (src/routes/tags.ts) and an icon (static/icons/<tag>.svg).
  *
- * Icons are generated from pixelart.png — run `pnpm icons` before this test.
+ * Uses the generated site data, so run `pnpm recipes` (static/recipes/all.json)
+ * and `pnpm icons` (static/icons/) before this test.
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { parse } from 'yaml';
+import type { Recipes } from './recipes';
 import { translations } from './tags';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
-const recipesDir = join(root, 'recipes');
+const allJson = join(root, 'static', 'recipes', 'all.json');
 const iconsDir = join(root, 'static', 'icons');
 
 /** tag -> recipe ids using it */
 function usedTags(): Map<string, string[]> {
 	const used = new Map<string, string[]>();
-	for (const id of readdirSync(recipesDir)) {
-		const file = join(recipesDir, id, `${id}.cook`);
-		if (!existsSync(file)) continue;
-		const frontMatter = /^---\n([\s\S]*?)\n---\n/.exec(readFileSync(file, 'utf8'));
-		const tags: unknown = frontMatter ? parse(frontMatter[1])?.tags : undefined;
-		for (const tag of Array.isArray(tags) ? tags : []) {
-			used.set(String(tag), [...(used.get(String(tag)) ?? []), id]);
+	if (!existsSync(allJson)) return used;
+	const recipes = JSON.parse(readFileSync(allJson, 'utf8')) as Recipes;
+	for (const [id, recipe] of Object.entries(recipes)) {
+		for (const tag of recipe.tags) {
+			used.set(tag, [...(used.get(tag) ?? []), id]);
 		}
 	}
 	return used;
@@ -33,7 +32,8 @@ function usedTags(): Map<string, string[]> {
 const used = usedTags();
 
 describe('recipe tags', () => {
-	it('finds recipes with tags', () => {
+	it('recipe data has been generated', () => {
+		expect(existsSync(allJson), 'static/recipes/all.json missing, run `pnpm recipes`').toBe(true);
 		expect(used.size).toBeGreaterThan(0);
 	});
 
