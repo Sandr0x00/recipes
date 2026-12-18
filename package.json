@@ -11,12 +11,13 @@
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-    "test": "vitest",
+    "test": "vitest run",
     "lint": "eslint .",
     "icons": "uv run scripts/pixelparser.py",
     "recipes": "uv run scripts/parser.py",
     "check:recipes": "uv run scripts/check_recipes.py",
-    "build:all": "pnpm recipes && pnpm icons && vite build"
+    "build:all": "pnpm recipes && pnpm icons && vite build",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@polka/compression": "^1.0.0-next.25",
@@ -48,7 +49,8 @@
     "tslib": "^2.6.2",
     "typescript": "^5.4.3",
     "vite": "^8.4.4",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   },
   "type": "module",
   "bugs": {

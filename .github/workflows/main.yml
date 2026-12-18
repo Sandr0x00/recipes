@@ -51,8 +51,14 @@ jobs:
       # Required
       - name: Check recipes
         run: pnpm check:recipes
-      - name: Build recipe data, icons and site
-        run: pnpm build:all
+      - name: Build recipe data
+        run: pnpm recipes
+      - name: Build icons
+        run: pnpm icons
+      - name: Test
+        run: pnpm test
+      - name: Build site
+        run: pnpm build
 
       # Same files scripts/deploy.sh copies to the server
       - uses: actions/upload-artifact@v4
