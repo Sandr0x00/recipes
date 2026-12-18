@@ -100,13 +100,12 @@ def _parse_step_text(text, number):
             qty = Quantity.parse(m.group("qty") or "")
         else:
             qty = Quantity()
-        if sigil != "@" and note:
-            # notes only exist for ingredients and cookware; keep text for timers
-            if sigil == "~":
-                items.append(Item(_SIGIL[sigil], name, qty, "", bool(m.group("opt"))))
-                items.append(Item("text", f"({note})"))
-                pos = m.end()
-                continue
+        # notes only exist for ingredients and cookware; keep text for timers
+        if note and sigil == "~":
+            items.append(Item(_SIGIL[sigil], name, qty, "", bool(m.group("opt"))))
+            items.append(Item("text", f"({note})"))
+            pos = m.end()
+            continue
         items.append(Item(_SIGIL[sigil], name, qty, note, bool(m.group("opt"))))
         pos = m.end()
     if pos < len(text):
@@ -119,12 +118,12 @@ def _parse_step_text(text, number):
 
 def parse(source):
     metadata = {}
-    m = re.match(r"---\n(.*?)\n---\n", source, re.S)
+    m = re.match(r"---\n(.*?)\n---\n", source, re.DOTALL)
     if m:
         metadata = yaml.safe_load(m.group(1)) or {}
         source = source[m.end() :]
 
-    source = re.sub(r"\[-.*?-\]", "", source, flags=re.S)
+    source = re.sub(r"\[-.*?-\]", "", source, flags=re.DOTALL)
     source = re.sub(r"(?m)(^|\s)--(?!-).*$", "", source)
 
     blocks = []

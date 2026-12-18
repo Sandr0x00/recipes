@@ -12,10 +12,9 @@ import re
 import sys
 from pathlib import Path
 
+import cooklang
 import mistune
 from PIL import Image
-
-import cooklang
 
 FORCE = False
 IMAGE_EXTS = ("jpg", "jpeg", "png", "webp")

@@ -12,7 +12,7 @@ from pathlib import Path
 import cooklang
 
 ROOT = Path(__file__).resolve().parent.parent / "recipes"
-IMAGE_RE = re.compile(r"\.(jpe?g|png|webp)$", re.I)
+IMAGE_RE = re.compile(r"\.(jpe?g|png|webp)$", re.IGNORECASE)
 
 
 def check(rid):
@@ -77,7 +77,9 @@ def check(rid):
         if not IMAGE_RE.search(f):
             problems.append(f"unexpected file {f}")
             continue
-        m = re.fullmatch(rf"{re.escape(rid)}(?:\.(\d+))?\.(jpe?g|png|webp)", f, re.I)
+        m = re.fullmatch(
+            rf"{re.escape(rid)}(?:\.(\d+))?\.(jpe?g|png|webp)", f, re.IGNORECASE
+        )
         if not m:
             problems.append(f"image not named after recipe/step: {f}")
         elif m.group(1) and not 1 <= int(m.group(1)) <= n_steps:

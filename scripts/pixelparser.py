@@ -186,16 +186,16 @@ def find_image(startx, starty):
     if starty + 17 >= height:
         return False
     for x in range(16):
-        if pix[startx + x, starty] != (0, 0, 0, 255):
-            return False
-        if pix[startx + x, starty + 17] != (0, 0, 0, 255):
+        if pix[startx + x, starty] != (0, 0, 0, 255) or pix[
+            startx + x, starty + 17
+        ] != (0, 0, 0, 255):
             return False
     startx -= 1
     starty += 1
     for y in range(16):
-        if pix[startx, starty + y] != (0, 0, 0, 255):
-            return False
-        if pix[startx + 17, starty + y] != (0, 0, 0, 255):
+        if pix[startx, starty + y] != (0, 0, 0, 255) or pix[
+            startx + 17, starty + y
+        ] != (0, 0, 0, 255):
             return False
     return True
 
@@ -203,12 +203,11 @@ def find_image(startx, starty):
 # find images
 for y in range(height):
     for x in range(width):
-        if pix[x, y] == (0, 0, 0, 255):
-            # we found some black thingy, see if we have an image
-            if find_image(x, y):
-                area = (x - 1, y, x + 17, y + 18)
-                cropped = im.crop(area)
-                images.append(cropped)
+        # we found some black thingy, see if we have an image
+        if pix[x, y] == (0, 0, 0, 255) and find_image(x, y):
+            area = (x - 1, y, x + 17, y + 18)
+            cropped = im.crop(area)
+            images.append(cropped)
 
 # print(images)
 
