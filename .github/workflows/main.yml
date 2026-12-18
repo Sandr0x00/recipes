@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: ["master"]
+    branches: ['master']
   pull_request:
-    branches: ["master"]
+    branches: ['master']
   workflow_dispatch:
 
 permissions:
@@ -46,6 +46,8 @@ jobs:
         run: pnpm check
       - name: Lint JS/Svelte (eslint)
         run: pnpm lint
+      - name: Format check (prettier)
+        run: pnpm format:check
 
       # Required
       - name: Check recipes

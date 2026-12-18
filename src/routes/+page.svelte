@@ -4,8 +4,8 @@
 	import { translations } from './tags';
 	import { clearFilter, filterClick, getFilteredData } from './filter';
 
-    import Header from './Header.svelte';
-    import type { Recipes } from './recipes';
+	import Header from './Header.svelte';
+	import type { Recipes } from './recipes';
 
 	export let data: Recipes;
 
@@ -40,17 +40,13 @@
 			<button
 				id="tag_{tag}"
 				class="tag {filter.includes(tag) ? 'selected' : ''}"
-				on:click={() => filter = filterClick(filter, tag)}
-				title="{translation}"
+				on:click={() => (filter = filterClick(filter, tag))}
+				title={translation}
 			>
-				<img loading="eager" height="64" width="64" src="/icons/{tag}.svg" alt="{translation}" />
+				<img loading="eager" height="64" width="64" src="/icons/{tag}.svg" alt={translation} />
 			</button>
 		{/each}
-		<button
-			class="removeTags tag"
-			title="Clear filters"
-			on:click={() => filter = clearFilter()}
-		>
+		<button class="removeTags tag" title="Clear filters" on:click={() => (filter = clearFilter())}>
 			<!-- circle-xmark icon (Font Awesome Free, CC BY 4.0) -->
 			<svg class="clear-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
 				<path
@@ -64,7 +60,7 @@
 	<div class="recipes-grid">
 		{#each Object.entries(filteredData) as [id, recipe] (id)}
 			<a class="preview-container" href={resolve('/[recipe]', { recipe: id })}>
-				<div id="{id}" class="preview-image">
+				<div {id} class="preview-image">
 					<img
 						loading="lazy"
 						src={recipe.image ? `/recipes/${id}/thumbnail_index.jpg` : '/icons/main.svg'}
@@ -73,7 +69,6 @@
 				</div>
 				<div class="preview-name">{recipe.name}</div>
 			</a>
-
 		{/each}
 	</div>
 </section>
@@ -86,7 +81,6 @@
 		overflow: visible;
 		vertical-align: -0.125em;
 	}
-
 
 	section {
 		display: flex;
@@ -155,7 +149,6 @@
 		}
 	}
 
-
 	.preview-container {
 		text-align: center;
 		position: relative;
@@ -169,20 +162,20 @@
 		width: 100%;
 	}
 	.preview-image:after {
-		content: "";
+		content: '';
 		display: block;
 		padding-bottom: 150%;
 	}
-	.preview-image>img {
+	.preview-image > img {
 		position: absolute;
 		left: 0;
 		height: 100%;
-		transition: all .5s;
+		transition: all 0.5s;
 		top: 50%;
 		left: 50%;
 		transform: translateY(-50%) translateX(-50%);
 	}
-	.preview-container:hover .preview-image>img {
+	.preview-container:hover .preview-image > img {
 		transform: translateY(-50%) translateX(-50%) scale(1.1);
 	}
 	.preview-name {
@@ -195,5 +188,4 @@
 	.selected {
 		background-color: var(--highlight);
 	}
-
 </style>

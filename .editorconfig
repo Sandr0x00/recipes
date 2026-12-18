@@ -14,7 +14,7 @@ indent_size = 4
 indent_style = space
 indent_size = 2
 
-[*.svelte]
+[*.{svelte,ts,js,cjs,mjs,css,html}]
 indent_style = tab
 
 [*.{md,cook}]

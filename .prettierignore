@@ -1,0 +1,20 @@
+# generated output
+build/
+.svelte-kit/
+package/
+
+# data and generated site data
+static/
+recipes/
+
+# lockfiles
+pnpm-lock.yaml
+uv.lock
+
+# Python (formatted by ruff) and TOML (formatted by taplo)
+.venv/
+*.py
+*.toml
+
+# old ingredient mapping (data, unused)
+mapping.json

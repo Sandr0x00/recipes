@@ -1,13 +1,13 @@
 <div class="app">
-  <main>
-    <slot />
-  </main>
+	<main>
+		<slot />
+	</main>
 
-  <footer>
-    <p>
-      made with <a href="https://svelte.dev/">svelte</a> by <a href="https://sandr0.xyz">sandr0</a>
-    </p>
-  </footer>
+	<footer>
+		<p>
+			made with <a href="https://svelte.dev/">svelte</a> by <a href="https://sandr0.xyz">sandr0</a>
+		</p>
+	</footer>
 </div>
 
 <style>
@@ -32,11 +32,7 @@
 		color: var(--text);
 	}
 
-	:global(
-		a:hover,
-		a:visited,
-		a
-	) {
+	:global(a:hover, a:visited, a) {
 		color: var(--text);
 	}
 

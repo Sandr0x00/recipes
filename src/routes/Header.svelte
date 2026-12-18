@@ -7,7 +7,7 @@
 <header>
 	<h1>
 		<a href={resolve('/')}>
-			<img class="logo" src="/logo.svg" alt="sandr0.xyz logo"/>
+			<img class="logo" src="/logo.svg" alt="sandr0.xyz logo" />
 			recipes
 		</a>
 

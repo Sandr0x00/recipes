@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { translations } from "../tags";
-	import Header from "../Header.svelte";
-	import { goto } from "$app/navigation";
-	import { resolve } from "$app/paths";
-	import { onMount } from "svelte";
-	import type { Recipe } from "./recipe";
-    import * as basicLightbox from 'basiclightbox';
+	import { translations } from '../tags';
+	import Header from '../Header.svelte';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { onMount } from 'svelte';
+	import type { Recipe } from './recipe';
+	import * as basicLightbox from 'basiclightbox';
 	import './lightbox.css';
 
 	export let data: Recipe;
@@ -21,9 +21,13 @@
 	// call it via onclick="lightbox(...)". Only in the browser.
 	onMount(() => {
 		window.lightbox = (src: string) => {
-			basicLightbox.create(`
+			basicLightbox
+				.create(
+					`
 			<img src="${src}">
-			`).show();
+			`
+				)
+				.show();
 		};
 	});
 </script>
@@ -37,13 +41,12 @@
 <Header title={data.title} />
 
 <div class="container" id="recipe">
-
 	{#if data.image}
 		<div class="main-image">
 			<img
 				loading="lazy"
 				src="/recipes/{data.id}/index.jpg"
-				alt="{data.title}"
+				alt={data.title}
 				on:click={() => window.lightbox(`/recipes/${data.id}/index.jpg`)}
 			/>
 		</div>
@@ -52,7 +55,8 @@
 	<div class="column">
 		{#if data.servings}
 			<div class="servings">
-				<strong>Servings:</strong> {data.servings}
+				<strong>Servings:</strong>
+				{data.servings}
 			</div>
 		{/if}
 		<div class="prep">
@@ -66,14 +70,13 @@
 					class="tag"
 					on:click={() => filterByTag(tag)}
 					id="tag_{tag}"
-					title="{translations[tag]}"
+					title={translations[tag]}
 				>
-					<img height="64px" width="64px" alt="{translations[tag]}" src="/icons/{tag}.svg" />
+					<img height="64px" width="64px" alt={translations[tag]} src="/icons/{tag}.svg" />
 				</button>
 			{/each}
 		</div>
 	</div>
-
 </div>
 
 <style>
@@ -84,7 +87,7 @@
 		width: 100%;
 	}
 
-	@media (min-width: 576px) {
+	@media (min-width: 600px) {
 		.container {
 			flex-direction: row;
 			gap: 1em;
@@ -120,7 +123,7 @@
 		max-height: calc(100vh - 10rem);
 	}
 
-	@media (min-width: 576px) {
+	@media (min-width: 600px) {
 		.main-image img {
 			max-width: 50vw;
 		}

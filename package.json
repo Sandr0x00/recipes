@@ -17,7 +17,9 @@
     "recipes": "uv run scripts/parser.py",
     "check:recipes": "uv run scripts/check_recipes.py",
     "build:all": "pnpm recipes && pnpm icons && vite build",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -28,8 +30,11 @@
     "@types/node": "^26.6.12",
     "basiclightbox": "^5.0.4",
     "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-svelte": "^3.24.1",
     "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
     "svelte": "^5.61.1",
     "svelte-check": "^4.8.1",
     "svelte-eslint-parser": "^1.13.0",
