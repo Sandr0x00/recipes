@@ -16,6 +16,8 @@ updates:
           - 'patch'
     commit-message:
       prefix: 'deps(python)'
+    assignees:
+      - 'Sandr0x00'
 
   # JavaScript dependencies: package.json + pnpm-lock.yaml
   - package-ecosystem: 'npm'
@@ -46,6 +48,8 @@ updates:
           - 'version-update:semver-minor'
     commit-message:
       prefix: 'deps(npm)'
+    assignees:
+      - 'Sandr0x00'
 
   # GitHub Actions used in .github/workflows/*.yml
   - package-ecosystem: 'github-actions'
@@ -58,3 +62,5 @@ updates:
           - '*'
     commit-message:
       prefix: 'deps(actions)'
+    assignees:
+      - 'Sandr0x00'
